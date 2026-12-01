@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M18 6L9 18h6l-1 8 9-12h-6l1-8z' fill='white'/%3E%3C/svg%3E" />
+  <title>AI Prompt Builder & Engineering Studio — Free Structured Templates</title>
+  <meta name="description" content="Create clear, structured AI prompts with role, objective, tone, format, and constraints. Copy ready-to-use prompts for any AI model with live token estimation." />
+  <link rel="canonical" href="https://satyam91-42.github.io/quickkit/prompt-builder/" />
+  <meta property="og:title" content="AI Prompt Builder & Engineering Studio — Free Structured Templates" />
+  <meta property="og:description" content="Create clear, structured AI prompts with role, objective, tone, format, and constraints. Copy ready-to-use prompts for any AI model with live token estimation." />
+  <meta property="og:url" content="https://satyam91-42.github.io/quickkit/prompt-builder/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Prompt Builder & Engineering Studio \u2014 Free Structured Templates", "url": "https://satyam91-42.github.io/quickkit/prompt-builder/", "description": "Create clear, structured AI prompts with role, objective, tone, format, and constraints. Copy ready-to-use prompts for any AI model with live token estimation.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "author": {"@type": "Person", "name": "Satyam Kumar Jha"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    .dark input[type="range"] {
+      background: #334155;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+    }
+
+    /* Larger, launch-ready tool launcher cards */
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-btn:hover:not(.active) {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+    }
+    .dark .tab-btn:hover:not(.active) {
+      border-color: #4f46e5;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.42);
+      transform: translateY(-1px);
+    }
+    .tab-btn.active .tab-icon-wrap {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .tab-btn.active .tab-sub {
+      color: rgba(224, 231, 255, 0.92);
+    }
+
+    .subtab-btn.active {
+      background-color: #ffffff;
+      color: #4f46e5;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .dark .subtab-btn.active {
+      background-color: #1e293b;
+      color: #818cf8;
+    }
+    .term-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .hero-mesh {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 48%);
+    }
+    .dark .hero-mesh {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.18) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 48%);
+    }
+
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Mobile App-Like UI Polish */
+    @media (max-width: 640px) {
+      html, body {
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      main {
+        padding-top: 1.1rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+      h1 {
+        font-size: 1.65rem !important;
+        line-height: 1.25 !important;
+      }
+      nav[aria-label="Tool selector"] {
+        gap: 0.55rem !important;
+      }
+      nav[aria-label="Tool selector"] .tab-btn {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 0.65rem !important;
+        padding: 0.7rem 0.75rem !important;
+        border-radius: 0.9rem !important;
+      }
+      nav[aria-label="Tool selector"] .tab-icon-wrap {
+        width: 2.1rem !important;
+        height: 2.1rem !important;
+        border-radius: 0.6rem !important;
+      }
+      nav[aria-label="Tool selector"] .tab-btn > div:last-child {
+        min-width: 0;
+      }
+      nav[aria-label="Tool selector"] .tab-btn span:first-child {
+        font-size: 0.78rem !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      nav[aria-label="Tool selector"] .tab-sub {
+        font-size: 0.65rem !important;
+        margin-top: 1px !important;
+      }
+      input[type="range"] {
+        height: 8px !important;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 24px !important;
+        height: 24px !important;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 24px !important;
+        height: 24px !important;
+      }
+      input[type="number"],
+      input[type="text"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+      .tool-panel > div {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+      #toast {
+        left: 1rem !important;
+        right: 1rem !important;
+        bottom: 1rem !important;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body data-default-tab="prompt-builder" class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 hero-mesh">
+
+  <!-- Top Navigation -->
+  <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">QuickKit</span>
+            <span class="hidden sm:inline-block whitespace-nowrap text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">Free Tools</span>
+          </div>
+          <p class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-none mt-0.5">Instant Calculators &amp; Privacy-First Utilities</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button type="button" id="btn-security-modal" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">100% Local &amp; Secured</span>
+          <span class="sm:hidden">Secured</span>
+        </button>
+
+        <button type="button" id="btn-theme-toggle" aria-label="Toggle dark mode" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition">
+          <i data-lucide="moon" id="icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="icon-sun" class="w-4 h-4 hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+    <!-- Launch-Ready Hero -->
+    <section class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-indigo-600 dark:text-indigo-400 shadow-sm mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            No Sign-Up · 100% Browser-Based · Always Free
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Everyday Tools Built for Speed &amp; Accuracy
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+            Calculate investments, compare India FY 2026-27 tax regimes, audit resumes for ATS readiness, compress images, and craft structured prompts—all privately inside your browser.
+          </p>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm self-start md:self-auto">
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="font-bold text-slate-800 dark:text-slate-200">Zero Server Uploads</p>
+            <p class="text-[11px]">Your files &amp; numbers never leave your device</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large, Spacious Tool Launcher Bar (6 Tools) -->
+      <nav aria-label="Tool selector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <button type="button" data-tab="india-finance" class="tab-btn active group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">India SIP / EMI</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Wealth &amp; Loans</span>
+          </div>
+        </button>
+
+        <button type="button" data-tab="india-tax" class="tab-btn group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">India Tax</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">FY 2026-27 Slabs</span>
+          </div>
+        </button>
+
+        <button type="button" data-tab="ats-checker" class="tab-btn group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">ATS Checker</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Resume Audit</span>
+          </div>
+        </button>
+
+        <button type="button" data-tab="us-mortgage" class="tab-btn group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">US Mortgage</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">PITI &amp; Auto-PMI</span>
+          </div>
+        </button>
+
+        <button type="button" data-tab="image-compressor" class="tab-btn group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+            <i data-lucide="image" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">Image Compressor</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">EXIF-Free Resize</span>
+          </div>
+        </button>
+
+        <button type="button" data-tab="prompt-builder" class="tab-btn group text-left flex flex-col justify-between gap-3 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="tab-icon-wrap w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-sm font-bold leading-snug">Prompt Builder</span>
+            <span class="tab-sub block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Structured AI</span>
+          </div>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 1: INDIA SIP & EMI CALCULATOR                        -->
+    <!-- ========================================================= -->
+    <section id="panel-india-finance" class="tool-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">India Financial Suite · INR (₹)</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">SIP &amp; Loan EMI Calculator</h2>
+        </div>
+        <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 self-start sm:self-auto">
+          <button type="button" id="subtab-sip" class="subtab-btn active px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 transition">SIP Calculator</button>
+          <button type="button" id="subtab-emi" class="subtab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 transition">Loan EMI</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <!-- SIP Mode -->
+        <div id="mode-sip">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 mr-1">Quick Try:</span>
+                <button type="button" data-sip-preset="5000,12,10,0" class="sip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">₹5K · 10 Yr</button>
+                <button type="button" data-sip-preset="10000,12,15,10" class="sip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">₹10K · 15 Yr (+10% Step-Up)</button>
+                <button type="button" data-sip-preset="25000,12,20,0" class="sip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">₹25K · 20 Yr</button>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sip-amount" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Monthly Investment</label>
+                  <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                    <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mr-1">₹</span>
+                    <input id="sip-amount-num" type="number" min="500" max="1000000" step="500" value="10000" class="w-24 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                  </div>
+                </div>
+                <input id="sip-amount" type="range" min="500" max="100000" step="500" value="10000" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                  <span>₹500</span><span>₹1,00,000</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="sip-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Expected Annual Return (CAGR)</label>
+                  <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                    <input id="sip-rate-num" type="number" min="1" max="30" step="0.5" value="12" class="w-14 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                    <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 ml-1">%</span>
+                  </div>
+                </div>
+                <input id="sip-rate" type="range" min="1" max="30" step="0.5" value="12" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                  <span>1%</span><span>30%</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <label for="sip-years" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Time Period</label>
+                    <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-2.5 py-1">
+                      <input id="sip-years-num" type="number" min="1" max="40" step="1" value="10" class="w-12 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                      <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 ml-1">Yr</span>
+                    </div>
+                  </div>
+                  <input id="sip-years" type="range" min="1" max="40" step="1" value="10" class="w-full cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <label for="sip-stepup" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Annual Step-Up</label>
+                    <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-2.5 py-1">
+                      <input id="sip-stepup-num" type="number" min="0" max="25" step="1" value="0" class="w-12 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                      <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 ml-1">%</span>
+                    </div>
+                  </div>
+                  <input id="sip-stepup" type="range" min="0" max="25" step="1" value="0" class="w-full cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Invested</p>
+                  <p id="sip-out-invested" class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">₹12,00,000</p>
+                </div>
+                <div class="bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Est. Wealth Gain</p>
+                  <p id="sip-out-returns" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">₹11,23,391</p>
+                </div>
+                <div class="bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300">Maturity Value</p>
+                  <p id="sip-out-total" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums mt-1">₹23,23,391</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-5">
+              <div class="relative w-full h-60 max-w-xs">
+                <canvas id="sipChart"></canvas>
+              </div>
+              <div class="w-full mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Wealth Multiplier</span>
+                <span id="sip-multiplier" class="font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">1.94×</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" id="btn-toggle-sip-table" class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              <i data-lucide="table-2" class="w-4 h-4"></i>
+              <span id="sip-table-btn-text">Show Year-by-Year Growth Schedule</span>
+            </button>
+            <div id="sip-schedule-wrap" class="hidden mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+                  <tr>
+                    <th class="px-4 py-2.5">Year</th>
+                    <th class="px-4 py-2.5 text-right">Monthly SIP</th>
+                    <th class="px-4 py-2.5 text-right">Total Invested</th>
+                    <th class="px-4 py-2.5 text-right">Est. Returns</th>
+                    <th class="px-4 py-2.5 text-right">Portfolio Value</th>
+                  </tr>
+                </thead>
+                <tbody id="sip-schedule-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMI Mode -->
+        <div id="mode-emi" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="emi-amount" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Loan Amount</label>
+                  <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                    <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mr-1">₹</span>
+                    <input id="emi-amount-num" type="number" min="50000" max="50000000" step="50000" value="2500000" class="w-28 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                  </div>
+                </div>
+                <input id="emi-amount" type="range" min="50000" max="10000000" step="50000" value="2500000" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                  <span>₹50K</span><span>₹1 Cr</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="emi-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Interest Rate (p.a.)</label>
+                  <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                    <input id="emi-rate-num" type="number" min="1" max="24" step="0.1" value="8.5" class="w-16 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                    <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 ml-1">%</span>
+                  </div>
+                </div>
+                <input id="emi-rate" type="range" min="5" max="20" step="0.1" value="8.5" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                  <span>5%</span><span>20%</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="emi-years" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Loan Tenure</label>
+                  <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                    <input id="emi-years-num" type="number" min="1" max="30" step="1" value="15" class="w-14 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                    <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 ml-1">Yr</span>
+                  </div>
+                </div>
+                <input id="emi-years" type="range" min="1" max="30" step="1" value="15" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                  <span>1 Yr</span><span>30 Yr</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300">Monthly EMI</p>
+                  <p id="emi-out-monthly" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums mt-1">₹24,618</p>
+                </div>
+                <div class="bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-amber-800 dark:text-amber-300">Total Interest</p>
+                  <p id="emi-out-interest" class="text-lg font-extrabold text-amber-800 dark:text-amber-400 tabular-nums mt-1">₹19,31,329</p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-xl p-3.5">
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Payable</p>
+                  <p id="emi-out-total" class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">₹44,31,329</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-5">
+              <div class="relative w-full h-60 max-w-xs">
+                <canvas id="emiChart"></canvas>
+              </div>
+              <div class="w-full mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Interest Share of Total</span>
+                <span id="emi-interest-share" class="font-bold text-amber-600 dark:text-amber-400 tabular-nums">43.6%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" id="btn-toggle-emi-table" class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              <i data-lucide="table-2" class="w-4 h-4"></i>
+              <span id="emi-table-btn-text">Show Yearly Loan Amortization Schedule</span>
+            </button>
+            <div id="emi-schedule-wrap" class="hidden mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+                  <tr>
+                    <th class="px-4 py-2.5">Year</th>
+                    <th class="px-4 py-2.5 text-right">Principal Paid</th>
+                    <th class="px-4 py-2.5 text-right">Interest Paid</th>
+                    <th class="px-4 py-2.5 text-right">Remaining Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="emi-schedule-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 2: INDIA INCOME TAX CALCULATOR FY 2026-27            -->
+    <!-- ========================================================= -->
+    <section id="panel-india-tax" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">FY 2026-27 (AY 2027-28) · New vs Old Regime</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">India Income Tax Calculator</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 self-start sm:self-auto">
+          ₹0 Tax up to ₹12.75L (Salaried New Regime)
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div id="tax-verdict-banner" class="mb-6 rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p id="tax-verdict-title" class="text-sm font-bold text-emerald-900 dark:text-emerald-200">New Tax Regime saves you ₹1,05,300</p>
+              <p id="tax-verdict-sub" class="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">Includes ₹75,000 standard deduction, Section 87A rebate &amp; marginal relief</p>
+            </div>
+          </div>
+          <span id="tax-best-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-600 text-white self-start sm:self-auto shrink-0">Best: New Regime</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-400 mr-1">Quick Income:</span>
+              <button type="button" data-tax-preset="1275000" class="tax-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800 hover:bg-emerald-100 transition">₹12.75L (₹0 Tax)</button>
+              <button type="button" data-tax-preset="1800000" class="tax-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">₹18L</button>
+              <button type="button" data-tax-preset="2500000" class="tax-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">₹25L</button>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="tax-income" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Annual Gross Income</label>
+                <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                  <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mr-1">₹</span>
+                  <input id="tax-income-num" type="number" min="0" max="100000000" step="25000" value="1500000" class="w-28 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                </div>
+              </div>
+              <input id="tax-income" type="range" min="300000" max="5000000" step="25000" value="1500000" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                <span>₹3L</span><span>₹12.75L</span><span>₹25L</span><span>₹50L</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="tax-emp-type" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Employment Type</label>
+                <select id="tax-emp-type" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="salaried">Salaried / Pensioner</option>
+                  <option value="business">Self-Employed / Business</option>
+                </select>
+              </div>
+              <div>
+                <label for="tax-age" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Age Group (Old Regime)</label>
+                <select id="tax-age" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="under60">Below 60 Years</option>
+                  <option value="senior">Senior Citizen (60–79)</option>
+                  <option value="supersenior">Super Senior (80+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Old Regime Deductions</p>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Not applied in New Regime</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="tax-80c" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">80C (Max ₹1.5L)</label>
+                  <input id="tax-80c" type="number" min="0" max="150000" step="5000" value="150000" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="tax-80d" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">80D (Health Ins.)</label>
+                  <input id="tax-80d" type="number" min="0" max="100000" step="5000" value="25000" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="tax-other" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">HRA / Home Loan</label>
+                  <input id="tax-other" type="number" min="0" max="2000000" step="10000" value="0" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="card-new-regime" class="rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">New Regime</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Default</span>
+                </div>
+                <p id="tax-new-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">₹97,500</p>
+                <p id="tax-new-monthly" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">₹8,125 / month TDS</p>
+
+                <div class="mt-4 pt-3 border-t border-indigo-200/70 dark:border-indigo-800/60 space-y-2 text-xs">
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Std. Deduction</span><span id="tax-new-std" class="font-semibold tabular-nums">₹75,000</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Taxable Income</span><span id="tax-new-taxable" class="font-semibold tabular-nums">₹14,25,000</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Slab Tax</span><span id="tax-new-slab" class="font-semibold tabular-nums">₹93,750</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">87A Rebate / Relief</span><span id="tax-new-rebate" class="font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">-₹0</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Surcharge + 4% Cess</span><span id="tax-new-cess" class="font-semibold tabular-nums">₹3,750</span></div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2.5 border-t border-indigo-200/70 dark:border-indigo-800/60 flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-300">Effective Tax Rate</span>
+                <span id="tax-new-eff" class="text-indigo-700 dark:text-indigo-300 tabular-nums">6.5%</span>
+              </div>
+            </div>
+
+            <div id="card-old-regime" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Old Regime</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Optional</span>
+                </div>
+                <p id="tax-old-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">₹2,02,800</p>
+                <p id="tax-old-monthly" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">₹16,900 / month TDS</p>
+
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Std. + Ch. VI-A Ded.</span><span id="tax-old-ded" class="font-semibold tabular-nums">₹2,25,000</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Taxable Income</span><span id="tax-old-taxable" class="font-semibold tabular-nums">₹12,75,000</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Slab Tax</span><span id="tax-old-slab" class="font-semibold tabular-nums">₹1,95,000</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">87A Rebate</span><span id="tax-old-rebate" class="font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">-₹0</span></div>
+                  <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">Surcharge + 4% Cess</span><span id="tax-old-cess" class="font-semibold tabular-nums">₹7,800</span></div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2.5 border-t border-slate-200 dark:border-slate-700 flex justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-300">Effective Tax Rate</span>
+                <span id="tax-old-eff" class="text-slate-800 dark:text-slate-200 tabular-nums">13.5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" id="btn-toggle-tax-slabs" class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span id="tax-slabs-btn-text">Show FY 2026-27 New Regime Slab Breakdown</span>
+          </button>
+          <div id="tax-slabs-wrap" class="hidden mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5">Income Slab (New Regime)</th>
+                  <th class="px-4 py-2.5 text-right">Tax Rate</th>
+                  <th class="px-4 py-2.5 text-right">Income in Slab</th>
+                  <th class="px-4 py-2.5 text-right">Tax Calculated</th>
+                </tr>
+              </thead>
+              <tbody id="tax-slabs-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 3: ZERO-API ATS RESUME SCORE CHECKER                 -->
+    <!-- ========================================================= -->
+    <section id="panel-ats-checker" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Local Resume Parser · 100% Private</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">ATS Resume Score Checker</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button type="button" id="btn-ats-sample" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            Load Sample Resume + JD
+          </button>
+          <label for="ats-file-input" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            Upload .TXT
+          </label>
+          <input id="ats-file-input" type="file" accept=".txt,.md,text/plain" class="hidden" />
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="ats-resume-text" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Your Resume Text</label>
+                <span id="ats-word-count" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">0 words</span>
+              </div>
+              <textarea id="ats-resume-text" rows="8" placeholder="Paste your resume text here (or click 'Load Sample Resume + JD' above to preview)..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+            </div>
+
+            <div>
+              <label for="ats-jd-text" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Target Job Description (JD)</label>
+              <textarea id="ats-jd-text" rows="5" placeholder="Paste the target job description to check exact keyword match..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="btn-run-ats" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-semibold shadow-sm transition">
+                <i data-lucide="scan-search" class="w-4 h-4"></i>
+                Analyze ATS Score
+              </button>
+              <button type="button" id="btn-clear-ats" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-6">
+              <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-200 dark:text-slate-700" />
+                  <circle id="ats-score-ring" cx="60" cy="60" r="50" fill="none" stroke="#4f46e5" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="ats-score-num" class="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">/ 100</span>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span id="ats-verdict-label" class="text-sm font-bold text-slate-900 dark:text-white">Ready to Scan</span>
+                  <span id="ats-verdict-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Waiting</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-slate-600 dark:text-slate-400">JD Keyword Match</span><span id="ats-p-kw" class="font-bold tabular-nums">0/40</span></div>
+                    <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="ats-bar-kw" class="h-full bg-indigo-600 rounded-full" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-slate-600 dark:text-slate-400">Essential Sections &amp; Contact</span><span id="ats-p-sec" class="font-bold tabular-nums">0/20</span></div>
+                    <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="ats-bar-sec" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-slate-600 dark:text-slate-400">Action Verbs &amp; Metrics</span><span id="ats-p-imp" class="font-bold tabular-nums">0/20</span></div>
+                    <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="ats-bar-imp" class="h-full bg-blue-500 rounded-full" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-slate-600 dark:text-slate-400">ATS Formatting &amp; Length</span><span id="ats-p-fmt" class="font-bold tabular-nums">0/20</span></div>
+                    <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div id="ats-bar-fmt" class="h-full bg-amber-500 rounded-full" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 rounded-2xl p-4">
+                <p class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-2">Matched Keywords (<span id="ats-matched-count">0</span>)</p>
+                <div id="ats-matched-tags" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+              </div>
+              <div class="border border-rose-200/80 dark:border-rose-800/60 bg-rose-50/40 dark:bg-rose-950/20 rounded-2xl p-4">
+                <p class="text-xs font-bold text-rose-800 dark:text-rose-300 mb-2">Missing JD Keywords (<span id="ats-missing-count">0</span>)</p>
+                <div id="ats-missing-tags" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2.5">Actionable ATS Checklist</p>
+              <ul id="ats-checklist" class="space-y-2 text-xs text-slate-700 dark:text-slate-300"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 4: US MORTGAGE CALCULATOR                            -->
+    <!-- ========================================================= -->
+    <section id="panel-us-mortgage" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">US Financial Suite · USD ($)</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">US Home Mortgage Calculator</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 self-start sm:self-auto">
+          Includes Auto-PMI &amp; Tax Est.
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="us-price" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Home Price</label>
+                <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                  <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mr-1">$</span>
+                  <input id="us-price-num" type="number" min="50000" max="5000000" step="10000" value="420000" class="w-24 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                </div>
+              </div>
+              <input id="us-price" type="range" min="100000" max="1500000" step="10000" value="420000" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="us-down" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Down Payment (<span id="us-down-dollar" class="tabular-nums">$84,000</span>)</label>
+                <div class="flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 rounded-xl px-3 py-1.5">
+                  <input id="us-down-num" type="number" min="0" max="80" step="1" value="20" class="w-14 bg-transparent text-right text-sm font-bold text-slate-900 dark:text-white tabular-nums focus:outline-none" />
+                  <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 ml-1">%</span>
+                </div>
+              </div>
+              <input id="us-down" type="range" min="0" max="60" step="1" value="20" class="w-full cursor-pointer" />
+              <p id="us-pmi-note" class="hidden text-xs font-medium text-amber-600 dark:text-amber-400 mt-1.5">
+                Down payment is below 20% — Est. PMI (0.55%/yr) automatically included.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="us-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Interest Rate</label>
+                  <span id="us-rate-label" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">6.5%</span>
+                </div>
+                <input id="us-rate" type="range" min="2" max="12" step="0.1" value="6.5" class="w-full cursor-pointer" />
+              </div>
+
+              <div>
+                <span class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Loan Term</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-term="15" class="term-btn py-1.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400 transition">15 Yr</button>
+                  <button type="button" data-term="20" class="term-btn py-1.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400 transition">20 Yr</button>
+                  <button type="button" data-term="30" class="term-btn active py-1.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 transition">30 Yr</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-xl px-4 py-3">
+              <div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Include Est. Property Tax &amp; Insurance</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Standard US avg: 1.2% annual property tax + $140/mo insurance</p>
+              </div>
+              <input id="us-include-tax" type="checkbox" checked class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 rounded-xl p-3.5">
+                <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300">Est. Monthly</p>
+                <p id="us-out-monthly" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums mt-1">$2,684</p>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-xl p-3.5">
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Loan Amount</p>
+                <p id="us-out-loan" class="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">$336,000</p>
+              </div>
+              <div class="bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-xl p-3.5">
+                <p class="text-xs font-medium text-amber-800 dark:text-amber-300">Total Interest</p>
+                <p id="us-out-interest" class="text-lg font-extrabold text-amber-800 dark:text-amber-400 tabular-nums mt-1">$428,549</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-center bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-5">
+            <div class="relative w-full h-60 max-w-xs">
+              <canvas id="usChart"></canvas>
+            </div>
+            <div class="w-full mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Principal &amp; Interest</span>
+                <span id="us-pi-val" class="font-bold text-slate-800 dark:text-slate-200 tabular-nums">$2,124/mo</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Tax, Insurance &amp; PMI</span>
+                <span id="us-escrow-val" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">$560/mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 5: CLIENT-SIDE IMAGE COMPRESSOR                      -->
+    <!-- ========================================================= -->
+    <section id="panel-image-compressor" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Zero-Upload Privacy Tool · EXIF Stripped</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Instant Image Compressor</h2>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button type="button" id="btn-load-sample" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            Test with Sample Photo
+          </button>
+          <button type="button" id="btn-clear-img" class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div id="dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-800/40 rounded-2xl p-7 text-center cursor-pointer transition mb-6">
+          <input id="img-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center mx-auto mb-3 text-indigo-600 dark:text-indigo-400">
+            <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Drop your image here or click to browse</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WebP (up to 25 MB) · Processed locally &amp; strips GPS/EXIF metadata automatically</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <label for="img-quality">Compression Quality</label>
+              <span id="img-quality-label" class="text-indigo-600 dark:text-indigo-400 font-bold tabular-nums">75%</span>
+            </div>
+            <input id="img-quality" type="range" min="10" max="95" step="5" value="75" class="w-full cursor-pointer" />
+          </div>
+          <div>
+            <label for="img-format" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Output Format</label>
+            <select id="img-format" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="image/webp">WebP (.webp — Smallest)</option>
+              <option value="image/jpeg">JPEG (.jpg — Universal)</option>
+            </select>
+          </div>
+          <div>
+            <label for="img-maxwidth" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Resize Max Width</label>
+            <select id="img-maxwidth" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="0">Keep Original Size</option>
+              <option value="1920">1920 px (Full HD)</option>
+              <option value="1280">1280 px (Web Optimized)</option>
+              <option value="800">800 px (Email / Blog)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="img-result-area" class="hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 bg-white dark:bg-slate-900">
+              <div class="flex justify-between items-center mb-2.5">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Original</span>
+                <span id="img-orig-size" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums">0 KB</span>
+              </div>
+              <div class="bg-slate-100 dark:bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center h-52">
+                <img id="img-orig-preview" alt="Original preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+
+            <div class="border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-3.5 bg-emerald-50/30 dark:bg-emerald-950/20">
+              <div class="flex justify-between items-center mb-2.5">
+                <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                  Compressed
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold">EXIF Stripped</span>
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <span id="img-comp-size" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 tabular-nums">0 KB</span>
+                  <span id="img-saved-badge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white tabular-nums">-0%</span>
+                </div>
+              </div>
+              <div class="bg-slate-100 dark:bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center h-52">
+                <img id="img-comp-preview" alt="Compressed preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p id="img-dims-info" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">Dimensions: —</p>
+            <a id="btn-download-img" download="compressed-image.webp" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download Compressed Image
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 6: ZERO-API AI PROMPT BUILDER                        -->
+    <!-- ========================================================= -->
+    <section id="panel-prompt-builder" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-7 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Universal Prompt Templates · Works with Any AI</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">AI Prompt Engineering Studio</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-preset="launch" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">Content Strategy</button>
+          <button type="button" data-preset="resume" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">Resume Polish</button>
+          <button type="button" data-preset="code" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600 transition">Code Review</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <label for="pb-role" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Act As (Expert Role)</label>
+              <select id="pb-role" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Senior Software Engineer">Senior Software Engineer</option>
+                <option value="SEO &amp; Content Strategist">SEO &amp; Content Strategist</option>
+                <option value="Career &amp; ATS Resume Coach">Career &amp; ATS Resume Coach</option>
+                <option value="Subject Matter Tutor">Subject Matter Tutor</option>
+                <option value="Product &amp; Growth Manager">Product &amp; Growth Manager</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pb-task" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Main Task / Objective</label>
+              <textarea id="pb-task" rows="3" placeholder="Describe what you want the AI to generate..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">Outline a 30-day organic SEO and content launch plan for a new B2C SaaS web product.</textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pb-tone" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tone / Style</label>
+                <select id="pb-tone" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="Clear, executive-ready English">Professional &amp; Clear</option>
+                  <option value="Concise and direct (no fluff)">Concise / No-Fluff</option>
+                  <option value="Friendly and easy for beginners">Beginner-Friendly</option>
+                  <option value="Persuasive and engaging">Persuasive / Marketing</option>
+                </select>
+              </div>
+              <div>
+                <label for="pb-format" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Output Format</label>
+                <select id="pb-format" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="a numbered step-by-step action plan">Step-by-Step Plan</option>
+                  <option value="a clean Markdown comparison table">Comparison Table</option>
+                  <option value="concise bullet points with concrete examples">Bullet Points + Examples</option>
+                  <option value="production-ready code with brief comments">Production Code</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="pb-constraints" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Constraints / Guardrails</label>
+              <input id="pb-constraints" type="text" value="Focus on measurable KPIs, prioritize organic channels, and avoid generic advice." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Engineered Prompt Output</span>
+              <div class="flex items-center gap-3">
+                <span id="pb-stats" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">0 chars · ~0 tokens</span>
+                <button type="button" id="btn-reset-prompt" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
+            </div>
+            <div id="pb-output" class="flex-1 bg-slate-950 text-slate-100 rounded-2xl p-4 text-sm leading-relaxed font-mono whitespace-pre-wrap border border-slate-800 min-h-[220px]"></div>
+            <button type="button" id="btn-copy-prompt" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-semibold shadow-sm transition">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copy Prompt to Clipboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Architecture Highlights -->
+    <section class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex items-start gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Zero-Knowledge Privacy</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">No user accounts, no cloud file uploads, and automatic GPS/EXIF metadata removal on every compressed image.</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex items-start gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Verified Financial Math</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Updated India FY 2026-27 tax slabs (87A rebate + marginal relief), step-up SIP compounding, EMI, and US PITI + PMI.</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex items-start gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <i data-lucide="gauge" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Instant Browser Speed</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">All calculations, keyword scans, and image optimizations execute natively on your device with zero server wait time.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Production Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800 dark:text-slate-200">QuickKit</span>
+        <span>·</span>
+        <span>© 2026 Satyam Kumar Jha · All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button type="button" id="footer-privacy-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">Privacy &amp; Security</button>
+        <button type="button" id="footer-formulas-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">Formula Methodology</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Security & Methodology Modal -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Security &amp; Privacy Architecture</h3>
+        <button type="button" id="btn-close-modal" aria-label="Close modal" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed"></div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" id="btn-modal-ok" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2 transition-all duration-200 toast-exit">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // THEME TOGGLE (Safe localStorage)
+    // =========================================================
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    const iconMoon = document.getElementById('icon-moon');
+    const iconSun = document.getElementById('icon-sun');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        iconMoon.classList.add('hidden');
+        iconSun.classList.remove('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        iconMoon.classList.remove('hidden');
+        iconSun.classList.add('hidden');
+      }
+      updateChartTheme(isDark);
+    }
+
+    let savedDark = false;
+    try {
+      savedDark = localStorage.getItem('quickkit-theme') === 'dark';
+    } catch (e) {
+      savedDark = false;
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const nextDark = !htmlEl.classList.contains('dark');
+      applyTheme(nextDark);
+      try {
+        localStorage.setItem('quickkit-theme', nextDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // =========================================================
+    // MODAL (Security & Formulas)
+    // =========================================================
+    const infoModal = document.getElementById('info-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openModal(type) {
+      if (type === 'security') {
+        modalTitle.textContent = 'Security & Privacy Architecture';
+        modalBody.innerHTML =
+          '<p><strong>1. Zero Server Transmission:</strong> Every financial calculation, resume scan, and image compression runs strictly inside your browser memory. Zero files or personal numbers are ever uploaded.</p>' +
+          '<p><strong>2. Automatic EXIF &amp; GPS Stripping:</strong> Compressing an image re-renders only raw pixels onto a clean HTML5 Canvas, automatically stripping hidden camera serials and GPS metadata.</p>' +
+          '<p><strong>3. Input Sanitization:</strong> Numeric inputs are bounded and validated to prevent NaN or overflow errors, and resume text is parsed via pure client-side tokenization.</p>';
+      } else {
+        modalTitle.textContent = 'Verified Financial & ATS Methodology';
+        modalBody.innerHTML =
+          '<p><strong>India Tax (FY 2026-27 / AY 2027-28):</strong> New Regime 7-slab structure (0% up to ₹4L, 5%–25% in ₹4L steps, 30% above ₹24L), ₹75,000 standard deduction (salaried), Section 87A rebate up to ₹60,000 (nil tax up to ₹12L taxable), marginal relief, surcharge, and 4% cess. Old Regime includes age-based exemption, ₹50,000 std. deduction, 80C/80D/HRA, and 87A rebate up to ₹5L.</p>' +
+          '<p><strong>SIP &amp; EMI:</strong> Standard monthly compounding SIP (with optional annual step-up) and reducing-balance EMI amortization.</p>' +
+          '<p><strong>ATS Checker:</strong> 100-point rubric across JD Keyword Match (40), Essential Sections (20), Action Verbs &amp; Metrics (20), and ATS Readability (20).</p>';
+      }
+      infoModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      infoModal.classList.add('hidden');
+    }
+
+    document.getElementById('btn-security-modal').addEventListener('click', () => openModal('security'));
+    document.getElementById('footer-privacy-btn').addEventListener('click', () => openModal('security'));
+    document.getElementById('footer-formulas-btn').addEventListener('click', () => openModal('formulas'));
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-modal-ok').addEventListener('click', closeModal);
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeModal();
+    });
+
+    // =========================================================
+    // TOAST & FORMATTERS
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 2200);
+    }
+
+    function formatINR(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return '₹' + safe.toLocaleString('en-IN');
+    }
+    function formatUSD(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return '$' + safe.toLocaleString('en-US');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // TAB NAVIGATION + SEO URL DEEP-LINKING
+    // =========================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tool-panel');
+
+    const TOOL_META = {
+      'india-finance': {
+        slug: 'sip-calculator',
+        title: 'Free India SIP & Loan EMI Calculator — QuickKit'
+      },
+      'india-tax': {
+        slug: 'income-tax-calculator',
+        title: 'India Income Tax Calculator FY 2026-27 (New vs Old Regime) — QuickKit'
+      },
+      'ats-checker': {
+        slug: 'ats-resume-checker',
+        title: 'Free ATS Resume Score Checker & Keyword Analyzer — QuickKit'
+      },
+      'us-mortgage': {
+        slug: 'us-mortgage-calculator',
+        title: 'US Home Mortgage Calculator (PITI & Auto-PMI) — QuickKit'
+      },
+      'image-compressor': {
+        slug: 'image-compressor',
+        title: 'Free Online Image Compressor (EXIF-Free, Local) — QuickKit'
+      },
+      'prompt-builder': {
+        slug: 'prompt-builder',
+        title: 'AI Prompt Engineering Studio & Template Builder — QuickKit'
+      }
+    };
+
+    const SLUG_TO_TAB = {};
+    Object.keys(TOOL_META).forEach((k) => {
+      SLUG_TO_TAB[k] = k;
+      SLUG_TO_TAB[TOOL_META[k].slug] = k;
+    });
+
+    let currentActiveTab = document.body.dataset.defaultTab || 'india-finance';
+
+    function activateTab(target, updateHash) {
+      if (!TOOL_META[target]) target = 'india-finance';
+      currentActiveTab = target;
+
+      tabBtns.forEach((b) => {
+        if (b.dataset.tab === target) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      panels.forEach((p) => p.classList.add('hidden'));
+      const activePanel = document.getElementById('panel-' + target);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.title = TOOL_META[target].title;
+
+      if (updateHash) {
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + TOOL_META[target].slug);
+          }
+        } catch (e) {}
+      }
+
+      if (target === 'india-finance') {
+        if (typeof sipChart !== 'undefined' && sipChart) sipChart.resize();
+        if (typeof emiChart !== 'undefined' && emiChart) emiChart.resize();
+      } else if (target === 'us-mortgage' && typeof usChart !== 'undefined' && usChart) {
+        usChart.resize();
+      }
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.tab, true);
+      });
+    });
+
+    function resolveInitialTab() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qTool = (params.get('tool') || '').toLowerCase().trim();
+        if (qTool && SLUG_TO_TAB[qTool]) return SLUG_TO_TAB[qTool];
+
+        const hashSlug = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
+        if (hashSlug && SLUG_TO_TAB[hashSlug]) return SLUG_TO_TAB[hashSlug];
+      } catch (e) {}
+      return document.body.dataset.defaultTab || 'india-finance';
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hashSlug = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
+      if (hashSlug && SLUG_TO_TAB[hashSlug]) {
+        activateTab(SLUG_TO_TAB[hashSlug], false);
+      }
+    });
+
+    // =========================================================
+    // CHARTS SETUP
+    // =========================================================
+    function createDoughnut(canvasId, labels, colors) {
+      const ctx = document.getElementById(canvasId).getContext('2d');
+      return new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: [50, 50],
+            backgroundColor: colors,
+            borderWidth: 0,
+            hoverOffset: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#475569',
+                usePointStyle: true,
+                padding: 16,
+                font: { family: 'Inter', size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    const sipChart = createDoughnut('sipChart', ['Total Invested', 'Est. Wealth Gain'], ['#cbd5e1', '#4f46e5']);
+    const emiChart = createDoughnut('emiChart', ['Principal Loan', 'Total Interest'], ['#4f46e5', '#f59e0b']);
+    const usChart = createDoughnut('usChart', ['Principal & Interest', 'Tax, Ins. & PMI'], ['#4f46e5', '#10b981']);
+
+    function updateChartTheme(isDark) {
+      const labelColor = isDark ? '#cbd5e1' : '#475569';
+      [sipChart, emiChart, usChart].forEach((ch) => {
+        if (ch && ch.options && ch.options.plugins && ch.options.plugins.legend) {
+          ch.options.plugins.legend.labels.color = labelColor;
+          ch.update('none');
+        }
+      });
+    }
+
+    applyTheme(savedDark);
+
+    // =========================================================
+    // TOOL 1: INDIA SIP & EMI CALCULATOR
+    // =========================================================
+    const subtabSip = document.getElementById('subtab-sip');
+    const subtabEmi = document.getElementById('subtab-emi');
+    const modeSip = document.getElementById('mode-sip');
+    const modeEmi = document.getElementById('mode-emi');
+
+    subtabSip.addEventListener('click', () => {
+      subtabSip.classList.add('active');
+      subtabEmi.classList.remove('active');
+      modeSip.classList.remove('hidden');
+      modeEmi.classList.add('hidden');
+      if (sipChart) sipChart.resize();
+    });
+
+    subtabEmi.addEventListener('click', () => {
+      subtabEmi.classList.add('active');
+      subtabSip.classList.remove('active');
+      modeEmi.classList.remove('hidden');
+      modeSip.classList.add('hidden');
+      if (emiChart) emiChart.resize();
+    });
+
+    function bindPair(rangeId, numId, onChange) {
+      const rangeEl = document.getElementById(rangeId);
+      const numEl = document.getElementById(numId);
+      rangeEl.addEventListener('input', () => {
+        numEl.value = rangeEl.value;
+        onChange();
+      });
+      numEl.addEventListener('input', () => {
+        const val = parseFloat(numEl.value);
+        if (Number.isFinite(val)) {
+          rangeEl.value = Math.min(Math.max(val, parseFloat(rangeEl.min)), parseFloat(rangeEl.max));
+        }
+        onChange();
+      });
+    }
+
+    function calcSIP() {
+      const baseMonthly = Math.max(0, parseFloat(document.getElementById('sip-amount-num').value) || 0);
+      const annualRate = Math.min(50, Math.max(0, parseFloat(document.getElementById('sip-rate-num').value) || 0));
+      const years = Math.min(40, Math.max(1, Math.round(parseFloat(document.getElementById('sip-years-num').value) || 1)));
+      const stepUpPct = Math.min(50, Math.max(0, parseFloat(document.getElementById('sip-stepup-num').value) || 0));
+
+      const monthlyRate = annualRate / 12 / 100;
+      let totalInvested = 0;
+      let balance = 0;
+      let currentMonthly = baseMonthly;
+      const rows = [];
+
+      for (let yr = 1; yr <= years; yr++) {
+        for (let m = 1; m <= 12; m++) {
+          totalInvested += currentMonthly;
+          balance = (balance + currentMonthly) * (1 + monthlyRate);
+        }
+        rows.push({
+          year: yr,
+          monthly: currentMonthly,
+          invested: totalInvested,
+          returns: Math.max(0, balance - totalInvested),
+          total: balance
+        });
+        currentMonthly = currentMonthly * (1 + stepUpPct / 100);
+      }
+
+      const returns = Math.max(0, balance - totalInvested);
+      const mult = totalInvested > 0 ? (balance / totalInvested) : 1;
+
+      document.getElementById('sip-out-invested').textContent = formatINR(totalInvested);
+      document.getElementById('sip-out-returns').textContent = formatINR(returns);
+      document.getElementById('sip-out-total').textContent = formatINR(balance);
+      document.getElementById('sip-multiplier').textContent = mult.toFixed(2) + '×';
+
+      sipChart.data.datasets[0].data = [Math.round(totalInvested), Math.round(returns)];
+      sipChart.update('none');
+
+      document.getElementById('sip-schedule-body').innerHTML = rows.map((r) =>
+        `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <td class="px-4 py-2 font-semibold text-slate-800 dark:text-slate-200">Year ${r.year}</td>
+          <td class="px-4 py-2 text-right text-slate-600 dark:text-slate-400">${formatINR(r.monthly)}</td>
+          <td class="px-4 py-2 text-right text-slate-600 dark:text-slate-400">${formatINR(r.invested)}</td>
+          <td class="px-4 py-2 text-right text-emerald-600 dark:text-emerald-400 font-medium">${formatINR(r.returns)}</td>
+          <td class="px-4 py-2 text-right font-bold text-slate-900 dark:text-white">${formatINR(r.total)}</td>
+        </tr>`
+      ).join('');
+    }
+
+    function calcEMI() {
+      const P = Math.max(0, parseFloat(document.getElementById('emi-amount-num').value) || 0);
+      const annualRate = Math.min(36, Math.max(0, parseFloat(document.getElementById('emi-rate-num').value) || 0));
+      const years = Math.min(30, Math.max(1, Math.round(parseFloat(document.getElementById('emi-years-num').value) || 1)));
+
+      const n = years * 12;
+      const r = annualRate / 12 / 100;
+      let emi = n > 0 ? P / n : 0;
+      if (r > 0) {
+        const factor = Math.pow(1 + r, n);
+        emi = (P * r * factor) / (factor - 1);
+      }
+
+      const totalPayable = emi * n;
+      const totalInterest = Math.max(0, totalPayable - P);
+      const interestShare = totalPayable > 0 ? (totalInterest / totalPayable) * 100 : 0;
+
+      document.getElementById('emi-out-monthly').textContent = formatINR(emi);
+      document.getElementById('emi-out-interest').textContent = formatINR(totalInterest);
+      document.getElementById('emi-out-total').textContent = formatINR(totalPayable);
+      document.getElementById('emi-interest-share').textContent = interestShare.toFixed(1) + '%';
+
+      emiChart.data.datasets[0].data = [Math.round(P), Math.round(totalInterest)];
+      emiChart.update('none');
+
+      let balance = P;
+      const rows = [];
+      for (let yr = 1; yr <= years; yr++) {
+        let yrPrincipal = 0;
+        let yrInterest = 0;
+        for (let m = 1; m <= 12; m++) {
+          const interestForMonth = balance * r;
+          const principalForMonth = Math.min(balance, Math.max(0, emi - interestForMonth));
+          yrInterest += interestForMonth;
+          yrPrincipal += principalForMonth;
+          balance = Math.max(0, balance - principalForMonth);
+        }
+        rows.push({ year: yr, principal: yrPrincipal, interest: yrInterest, balance });
+      }
+
+      document.getElementById('emi-schedule-body').innerHTML = rows.map((row) =>
+        `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <td class="px-4 py-2 font-semibold text-slate-800 dark:text-slate-200">Year ${row.year}</td>
+          <td class="px-4 py-2 text-right text-indigo-600 dark:text-indigo-400 font-medium">${formatINR(row.principal)}</td>
+          <td class="px-4 py-2 text-right text-amber-600 dark:text-amber-400 font-medium">${formatINR(row.interest)}</td>
+          <td class="px-4 py-2 text-right font-bold text-slate-900 dark:text-white">${formatINR(row.balance)}</td>
+        </tr>`
+      ).join('');
+    }
+
+    document.getElementById('btn-toggle-sip-table').addEventListener('click', () => {
+      const wrap = document.getElementById('sip-schedule-wrap');
+      const hidden = wrap.classList.toggle('hidden');
+      document.getElementById('sip-table-btn-text').textContent = hidden
+        ? 'Show Year-by-Year Growth Schedule'
+        : 'Hide Year-by-Year Growth Schedule';
+    });
+
+    document.getElementById('btn-toggle-emi-table').addEventListener('click', () => {
+      const wrap = document.getElementById('emi-schedule-wrap');
+      const hidden = wrap.classList.toggle('hidden');
+      document.getElementById('emi-table-btn-text').textContent = hidden
+        ? 'Show Yearly Loan Amortization Schedule'
+        : 'Hide Yearly Loan Amortization Schedule';
+    });
+
+    bindPair('sip-amount', 'sip-amount-num', calcSIP);
+    bindPair('sip-rate', 'sip-rate-num', calcSIP);
+    bindPair('sip-years', 'sip-years-num', calcSIP);
+    bindPair('sip-stepup', 'sip-stepup-num', calcSIP);
+
+    bindPair('emi-amount', 'emi-amount-num', calcEMI);
+    bindPair('emi-rate', 'emi-rate-num', calcEMI);
+    bindPair('emi-years', 'emi-years-num', calcEMI);
+
+    // =========================================================
+    // TOOL 2: INDIA INCOME TAX CALCULATOR (FY 2026-27)
+    // =========================================================
+    const NEW_SLABS = [
+      { label: 'Up to ₹4,00,000', min: 0, max: 400000, rate: 0 },
+      { label: '₹4,00,001 – ₹8,00,000', min: 400000, max: 800000, rate: 0.05 },
+      { label: '₹8,00,001 – ₹12,00,000', min: 800000, max: 1200000, rate: 0.10 },
+      { label: '₹12,00,001 – ₹16,00,000', min: 1200000, max: 1600000, rate: 0.15 },
+      { label: '₹16,00,001 – ₹20,00,000', min: 1600000, max: 2000000, rate: 0.20 },
+      { label: '₹20,00,001 – ₹24,00,000', min: 2000000, max: 2400000, rate: 0.25 },
+      { label: 'Above ₹24,00,000', min: 2400000, max: Infinity, rate: 0.30 }
+    ];
+
+    function calcSurcharge(tax, taxableIncome, isNew) {
+      let rate = 0;
+      if (taxableIncome > 50000000) rate = isNew ? 0.25 : 0.37;
+      else if (taxableIncome > 20000000) rate = 0.25;
+      else if (taxableIncome > 10000000) rate = 0.15;
+      else if (taxableIncome > 5000000) rate = 0.10;
+      return tax * rate;
+    }
+
+    function calcIndiaTax() {
+      const gross = Math.max(0, parseFloat(document.getElementById('tax-income-num').value) || 0);
+      const isSalaried = document.getElementById('tax-emp-type').value === 'salaried';
+      const age = document.getElementById('tax-age').value;
+      const ded80c = Math.min(150000, Math.max(0, parseFloat(document.getElementById('tax-80c').value) || 0));
+      const ded80d = Math.min(100000, Math.max(0, parseFloat(document.getElementById('tax-80d').value) || 0));
+      const dedOther = Math.max(0, parseFloat(document.getElementById('tax-other').value) || 0);
+
+      const newStd = isSalaried ? 75000 : 0;
+      const newTaxable = Math.max(0, gross - newStd);
+      let newSlabTax = 0;
+      const slabRows = [];
+
+      for (const s of NEW_SLABS) {
+        const inSlab = Math.max(0, Math.min(newTaxable, s.max) - s.min);
+        const t = inSlab * s.rate;
+        newSlabTax += t;
+        slabRows.push({ label: s.label, rate: Math.round(s.rate * 100) + '%', inSlab, tax: t });
+      }
+
+      let newRebateOrRelief = 0;
+      if (newTaxable <= 1200000) {
+        newRebateOrRelief = Math.min(newSlabTax, 60000);
+      } else {
+        const excess = newTaxable - 1200000;
+        if (newSlabTax > excess) {
+          newRebateOrRelief = newSlabTax - excess;
+        }
+      }
+      const newTaxAfterRebate = Math.max(0, newSlabTax - newRebateOrRelief);
+      const newSurcharge = calcSurcharge(newTaxAfterRebate, newTaxable, true);
+      const newCess = (newTaxAfterRebate + newSurcharge) * 0.04;
+      const newTotal = newTaxAfterRebate + newSurcharge + newCess;
+
+      const oldStd = isSalaried ? 50000 : 0;
+      const oldTotalDed = oldStd + ded80c + ded80d + dedOther;
+      const oldTaxable = Math.max(0, gross - oldTotalDed);
+      const basicExempt = age === 'supersenior' ? 500000 : (age === 'senior' ? 300000 : 250000);
+
+      let oldSlabTax = 0;
+      if (oldTaxable > basicExempt) {
+        const s1 = Math.max(0, Math.min(oldTaxable, 500000) - basicExempt);
+        oldSlabTax += s1 * 0.05;
+      }
+      if (oldTaxable > 500000) {
+        const s2 = Math.max(0, Math.min(oldTaxable, 1000000) - 500000);
+        oldSlabTax += s2 * 0.20;
+      }
+      if (oldTaxable > 1000000) {
+        oldSlabTax += (oldTaxable - 1000000) * 0.30;
+      }
+
+      let oldRebate = 0;
+      if (oldTaxable <= 500000) {
+        oldRebate = Math.min(oldSlabTax, 12500);
+      }
+      const oldTaxAfterRebate = Math.max(0, oldSlabTax - oldRebate);
+      const oldSurcharge = calcSurcharge(oldTaxAfterRebate, oldTaxable, false);
+      const oldCess = (oldTaxAfterRebate + oldSurcharge) * 0.04;
+      const oldTotal = oldTaxAfterRebate + oldSurcharge + oldCess;
+
+      document.getElementById('tax-new-total').textContent = formatINR(newTotal);
+      document.getElementById('tax-new-monthly').textContent = formatINR(newTotal / 12) + ' / month TDS';
+      document.getElementById('tax-new-std').textContent = formatINR(newStd);
+      document.getElementById('tax-new-taxable').textContent = formatINR(newTaxable);
+      document.getElementById('tax-new-slab').textContent = formatINR(newSlabTax);
+      document.getElementById('tax-new-rebate').textContent = '-' + formatINR(newRebateOrRelief);
+      document.getElementById('tax-new-cess').textContent = formatINR(newSurcharge + newCess);
+      document.getElementById('tax-new-eff').textContent = gross > 0 ? ((newTotal / gross) * 100).toFixed(1) + '%' : '0.0%';
+
+      document.getElementById('tax-old-total').textContent = formatINR(oldTotal);
+      document.getElementById('tax-old-monthly').textContent = formatINR(oldTotal / 12) + ' / month TDS';
+      document.getElementById('tax-old-ded').textContent = formatINR(oldTotalDed);
+      document.getElementById('tax-old-taxable').textContent = formatINR(oldTaxable);
+      document.getElementById('tax-old-slab').textContent = formatINR(oldSlabTax);
+      document.getElementById('tax-old-rebate').textContent = '-' + formatINR(oldRebate);
+      document.getElementById('tax-old-cess').textContent = formatINR(oldSurcharge + oldCess);
+      document.getElementById('tax-old-eff').textContent = gross > 0 ? ((oldTotal / gross) * 100).toFixed(1) + '%' : '0.0%';
+
+      const diff = Math.round(oldTotal - newTotal);
+      const vTitle = document.getElementById('tax-verdict-title');
+      const vSub = document.getElementById('tax-verdict-sub');
+      const vBadge = document.getElementById('tax-best-badge');
+      const cardNew = document.getElementById('card-new-regime');
+      const cardOld = document.getElementById('card-old-regime');
+
+      if (Math.abs(diff) < 1) {
+        vTitle.textContent = newTotal === 0 ? 'Zero Tax Payable under Both Regimes!' : 'Both Regimes Result in Equal Tax';
+        vSub.textContent = 'New Regime is simpler since it requires no investment proofs.';
+        vBadge.textContent = 'Tie · New Recommended';
+        cardNew.className = 'rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30 p-5 flex flex-col justify-between';
+        cardOld.className = 'rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-5 flex flex-col justify-between';
+      } else if (diff > 0) {
+        vTitle.textContent = `New Tax Regime saves you ${formatINR(diff)} per year`;
+        vSub.textContent = 'Lower 7-slab rates + ₹75,000 standard deduction & Section 87A rebate beat your current deductions.';
+        vBadge.textContent = 'Best: New Regime';
+        cardNew.className = 'rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30 p-5 flex flex-col justify-between';
+        cardOld.className = 'rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-5 flex flex-col justify-between';
+      } else {
+        vTitle.textContent = `Old Tax Regime saves you ${formatINR(Math.abs(diff))} per year`;
+        vSub.textContent = 'Your 80C, 80D, and HRA/Home Loan deductions are high enough to outperform the New Regime.';
+        vBadge.textContent = 'Best: Old Regime';
+        cardOld.className = 'rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30 p-5 flex flex-col justify-between';
+        cardNew.className = 'rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-5 flex flex-col justify-between';
+      }
+
+      document.getElementById('tax-slabs-body').innerHTML = slabRows.map((r) =>
+        `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <td class="px-4 py-2 font-semibold text-slate-800 dark:text-slate-200">${r.label}</td>
+          <td class="px-4 py-2 text-right text-indigo-600 dark:text-indigo-400 font-semibold">${r.rate}</td>
+          <td class="px-4 py-2 text-right text-slate-600 dark:text-slate-400">${formatINR(r.inSlab)}</td>
+          <td class="px-4 py-2 text-right font-bold text-slate-900 dark:text-white">${formatINR(r.tax)}</td>
+        </tr>`
+      ).join('');
+    }
+
+    bindPair('tax-income', 'tax-income-num', calcIndiaTax);
+    ['tax-emp-type', 'tax-age', 'tax-80c', 'tax-80d', 'tax-other'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcIndiaTax);
+      document.getElementById(id).addEventListener('change', calcIndiaTax);
+    });
+
+    document.getElementById('btn-toggle-tax-slabs').addEventListener('click', () => {
+      const wrap = document.getElementById('tax-slabs-wrap');
+      const hidden = wrap.classList.toggle('hidden');
+      document.getElementById('tax-slabs-btn-text').textContent = hidden
+        ? 'Show FY 2026-27 New Regime Slab Breakdown'
+        : 'Hide FY 2026-27 New Regime Slab Breakdown';
+    });
+
+    // =========================================================
+    // TOOL 3: ZERO-API ATS RESUME SCORE CHECKER
+    // =========================================================
+    const atsResumeEl = document.getElementById('ats-resume-text');
+    const atsJdEl = document.getElementById('ats-jd-text');
+
+    const STOPWORDS = new Set([
+      'the','and','for','with','that','this','from','your','will','have','are','you','our','not','can','all','any',
+      'who','what','when','where','how','into','onto','over','under','about','above','below','between','through',
+      'during','before','after','should','would','could','must','may','might','also','other','such','than','then',
+      'their','there','these','those','they','them','been','being','was','were','has','had','does','did','done',
+      'able','work','working','role','team','strong','good','experience','years','year','looking','seeking','ideal',
+      'candidate','responsibilities','requirements','qualifications','skills','knowledge','understanding','using',
+      'including','related','etc','plus','preferred','required','position','company','business','job','description'
+    ]);
+
+    const ACTION_VERBS = [
+      'built','developed','designed','implemented','automated','optimized','deployed','configured','resolved',
+      'troubleshot','managed','led','created','engineered','reduced','improved','increased','analyzed','migrated',
+      'integrated','maintained','monitored','documented','collaborated','delivered','architected','tested','debugged'
+    ];
+
+    function extractKeywords(jdText) {
+      const clean = jdText.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ');
+      const tokens = clean.split(/\s+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w) && !/^\d+$/.test(w));
+      const freq = {};
+      for (const t of tokens) {
+        const norm = t.replace(/^\.+|\.+$/g, '');
+        if (norm.length < 2 || STOPWORDS.has(norm)) continue;
+        freq[norm] = (freq[norm] || 0) + 1;
+      }
+      return Object.entries(freq)
+        .sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)
+        .slice(0, 22)
+        .map((e) => e[0]);
+    }
+
+    function analyzeATS() {
+      const resume = atsResumeEl.value.trim();
+      const jd = atsJdEl.value.trim();
+      const words = resume ? resume.split(/\s+/).filter(Boolean) : [];
+      document.getElementById('ats-word-count').textContent = `${words.length} words`;
+
+      if (!resume) {
+        updateATSUI(0, 0, 0, 0, 0, [], [], ['Paste your resume text or click "Load Sample Resume + JD" to run a full ATS audit.']);
+        return;
+      }
+
+      const lowerResume = resume.toLowerCase();
+      const tips = [];
+
+      let kwScore = 0;
+      const matched = [];
+      const missing = [];
+      if (jd) {
+        const jdKeywords = extractKeywords(jd);
+        for (const kw of jdKeywords) {
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i');
+          if (re.test(lowerResume)) matched.push(kw);
+          else missing.push(kw);
+        }
+        const ratio = jdKeywords.length > 0 ? matched.length / jdKeywords.length : 0;
+        kwScore = Math.round(ratio * 40);
+        if (missing.length > 0) {
+          tips.push(`Add high-priority missing JD keywords naturally in your Skills or Experience: ${missing.slice(0, 5).join(', ')}.`);
+        }
+      } else {
+        kwScore = 20;
+        tips.push('Paste a target Job Description (JD) to unlock exact keyword match scoring (worth 40% of ATS score).');
+      }
+
+      let secScore = 0;
+      const hasEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(resume);
+      const hasPhone = /(\+?\d[\d\s-]{8,14}\d)/.test(resume);
+      const hasLinks = /(linkedin\.com|github\.com|portfolio|https?:\/\/)/i.test(resume);
+      const hasEdu = /\b(education|bachelor|master|b\.s\.|b\.tech|degree|university|college)\b/i.test(resume);
+      const hasSkills = /\b(skills|technologies|technical stack|tools)\b/i.test(resume);
+      const hasProjExp = /\b(projects|experience|internship|work history)\b/i.test(resume);
+
+      if (hasEmail) secScore += 4; else tips.push('Include a professional email address in the header.');
+      if (hasPhone) secScore += 3; else tips.push('Add a reachable phone number in the contact header.');
+      if (hasLinks) secScore += 3; else tips.push('Include your LinkedIn or GitHub profile URL.');
+      if (hasEdu) secScore += 3; else tips.push('Add a clear "Education" section with degree and graduation year.');
+      if (hasSkills) secScore += 3; else tips.push('Add a dedicated "Skills" section for ATS parsers.');
+      if (hasProjExp) secScore += 4; else tips.push('Add an "Experience" or "Projects" section detailing measurable work.');
+
+      let verbHits = 0;
+      for (const v of ACTION_VERBS) {
+        if (new RegExp(`\\b${v}\\b`, 'i').test(resume)) verbHits++;
+      }
+      const metricsMatches = resume.match(/\b\d+(\.\d+)?\s*(%|ms|s|x|\+|k|m|users|tickets|projects|hours|days)\b/gi) || [];
+      const verbPts = Math.min(10, verbHits * 2);
+      const metricPts = Math.min(10, metricsMatches.length * 3);
+      const impScore = verbPts + metricPts;
+
+      if (verbHits < 4) tips.push('Start bullet points with strong action verbs (e.g., Built, Automated, Resolved, Deployed, Optimized).');
+      if (metricsMatches.length < 2) tips.push('Quantify your impact with numbers (e.g., "Reduced load time by 45%" or "Served 10k+ monthly users").');
+
+      let fmtScore = 0;
+      const bulletCount = (resume.match(/(^|\n)\s*[-•*]\s+/g) || []).length;
+      const hasFirstPerson = /\b(i|my|me|myself)\b/i.test(resume);
+
+      if (words.length >= 220 && words.length <= 850) fmtScore += 10;
+      else if (words.length >= 120) {
+        fmtScore += 6;
+        tips.push(words.length < 220 ? 'Resume is brief — expand work/project descriptions to 300–600 words.' : 'Resume is lengthy — tighten to fit cleanly on 1–2 pages (under 850 words).');
+      } else {
+        fmtScore += 2;
+        tips.push('Resume text is very short. Add fuller experience details and domain keywords.');
+      }
+
+      if (bulletCount >= 4) fmtScore += 6;
+      else tips.push('Use clean bullet points (- or •) under Experience/Projects so ATS parsers scan achievements easily.');
+
+      if (!hasFirstPerson) fmtScore += 4;
+      else tips.push('Avoid first-person pronouns ("I", "my", "me") — write in crisp, action-first resume style.');
+
+      if (tips.length === 0) {
+        tips.push('Strong ATS foundation! Tailor your top 3 bullets to mirror the exact phrasing in the JD.');
+      }
+
+      const total = Math.min(100, kwScore + secScore + impScore + fmtScore);
+      updateATSUI(total, kwScore, secScore, impScore, fmtScore, matched, missing, tips);
+    }
+
+    function updateATSUI(total, kw, sec, imp, fmt, matched, missing, tips) {
+      const ring = document.getElementById('ats-score-ring');
+      const circumference = 314.16;
+      ring.style.strokeDashoffset = (circumference - (total / 100) * circumference).toFixed(2);
+
+      let color = '#ef4444';
+      let verdict = 'Needs Work';
+      let pillClass = 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+      if (total >= 80) {
+        color = '#10b981';
+        verdict = 'ATS Ready';
+        pillClass = 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+      } else if (total >= 60) {
+        color = '#f59e0b';
+        verdict = 'Good · Improve';
+        pillClass = 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+      } else if (total === 0) {
+        color = '#94a3b8';
+        verdict = 'Waiting';
+        pillClass = 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+      }
+      ring.setAttribute('stroke', color);
+
+      document.getElementById('ats-score-num').textContent = total;
+      document.getElementById('ats-verdict-label').textContent = total >= 80 ? 'Strong ATS Match' : (total >= 60 ? 'Moderate Match' : (total > 0 ? 'Low ATS Compatibility' : 'Ready to Scan'));
+      const pill = document.getElementById('ats-verdict-pill');
+      pill.textContent = verdict;
+      pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + pillClass;
+
+      document.getElementById('ats-p-kw').textContent = `${kw}/40`;
+      document.getElementById('ats-bar-kw').style.width = `${(kw / 40) * 100}%`;
+      document.getElementById('ats-p-sec').textContent = `${sec}/20`;
+      document.getElementById('ats-bar-sec').style.width = `${(sec / 20) * 100}%`;
+      document.getElementById('ats-p-imp').textContent = `${imp}/20`;
+      document.getElementById('ats-bar-imp').style.width = `${(imp / 20) * 100}%`;
+      document.getElementById('ats-p-fmt').textContent = `${fmt}/20`;
+      document.getElementById('ats-bar-fmt').style.width = `${(fmt / 20) * 100}%`;
+
+      document.getElementById('ats-matched-count').textContent = matched.length;
+      document.getElementById('ats-missing-count').textContent = missing.length;
+
+      document.getElementById('ats-matched-tags').innerHTML = matched.length
+        ? matched.map((k) => `<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-semibold">${escapeHtml(k)}</span>`).join('')
+        : '<span class="text-slate-400">No JD keywords matched yet</span>';
+
+      document.getElementById('ats-missing-tags').innerHTML = missing.length
+        ? missing.map((k) => `<span class="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 font-semibold">${escapeHtml(k)}</span>`).join('')
+        : '<span class="text-slate-400">None — great coverage!</span>';
+
+      document.getElementById('ats-checklist').innerHTML = tips.map((t) =>
+        `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span><span>${escapeHtml(t)}</span></li>`
+      ).join('');
+    }
+
+    document.getElementById('btn-run-ats').addEventListener('click', () => {
+      analyzeATS();
+      showToast('ATS analysis completed locally!');
+    });
+
+    document.getElementById('btn-clear-ats').addEventListener('click', () => {
+      atsResumeEl.value = '';
+      atsJdEl.value = '';
+      analyzeATS();
+      showToast('ATS inputs cleared.');
+    });
+
+    document.getElementById('ats-file-input').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        atsResumeEl.value = ev.target.result || '';
+        analyzeATS();
+        showToast('Resume text loaded locally!');
+      };
+      reader.readAsText(f);
+    });
+
+    // Generic, launch-ready public sample resume & JD
+    document.getElementById('btn-ats-sample').addEventListener('click', () => {
+      atsResumeEl.value = `ALEX MORGAN
+Bengaluru, India | alex.morgan@example.com | +91 90000 12345 | linkedin.com/in/alexmorgan | github.com/alexmorgan
+
+PROFESSIONAL SUMMARY
+Results-driven Full-Stack Software Engineer with 2+ years of experience building scalable web applications, REST APIs, and cloud-native services using JavaScript, TypeScript, Python, and SQL.
+
+EDUCATION
+Bachelor of Technology in Computer Science — State Institute of Technology, 2020–2024
+
+TECHNICAL SKILLS
+Languages: JavaScript, TypeScript, Python, SQL, HTML5, CSS3
+Frameworks & Cloud: React, Node.js, REST APIs, Docker, Linux, Git, CI/CD, AWS
+
+EXPERIENCE & PROJECTS
+Software Engineer — CloudScale Labs (2024–Present)
+- Built and deployed customer-facing analytics dashboards in React and TypeScript, serving 25k+ monthly active users.
+- Optimized SQL queries and API caching, reducing average response latency by 42% across core endpoints.
+- Automated deployment pipelines with GitHub Actions and Docker, cutting release turnaround time by 35%.
+- Collaborated with product and QA teams to resolve 120+ production tickets within SLA.
+
+Open-Source Task Scheduler API
+- Designed a lightweight Python REST API with automated unit tests and clear OpenAPI documentation.`;
+
+      atsJdEl.value = `Software Engineer (Full-Stack)
+We are hiring a Full-Stack Software Engineer experienced in JavaScript, TypeScript, React, Node.js, Python, and SQL.
+Responsibilities:
+- Build responsive web applications and scalable REST APIs.
+- Optimize database performance, caching, and application latency.
+- Maintain CI/CD pipelines using Git, Docker, and cloud platforms (AWS or GCP).
+- Collaborate across engineering teams and document architecture clearly.
+Qualifications:
+- Bachelor's degree in Computer Science or equivalent practical experience.
+- Experience with Kubernetes, Redis, automated testing, and Agile workflows is a plus.`;
+
+      analyzeATS();
+      showToast('Sample resume & job description loaded!');
+    });
+
+    atsResumeEl.addEventListener('input', analyzeATS);
+    atsJdEl.addEventListener('input', analyzeATS);
+
+    // =========================================================
+    // TOOL 4: US MORTGAGE CALCULATOR
+    // =========================================================
+    let usLoanTerm = 30;
+    const termBtns = document.querySelectorAll('.term-btn');
+    termBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        usLoanTerm = parseInt(btn.dataset.term, 10) || 30;
+        termBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcUSMortgage();
+      });
+    });
+
+    function calcUSMortgage() {
+      const price = Math.max(0, parseFloat(document.getElementById('us-price-num').value) || 0);
+      const downPct = Math.min(90, Math.max(0, parseFloat(document.getElementById('us-down-num').value) || 0));
+      const rate = Math.max(0, parseFloat(document.getElementById('us-rate').value) || 0);
+      const includeTax = document.getElementById('us-include-tax').checked;
+
+      document.getElementById('us-rate-label').textContent = rate.toFixed(1) + '%';
+
+      const downDollar = price * (downPct / 100);
+      document.getElementById('us-down-dollar').textContent = formatUSD(downDollar);
+
+      const loan = Math.max(0, price - downDollar);
+      const n = usLoanTerm * 12;
+      const r = rate / 12 / 100;
+
+      let pi = n > 0 ? loan / n : 0;
+      if (r > 0) {
+        const factor = Math.pow(1 + r, n);
+        pi = (loan * r * factor) / (factor - 1);
+      }
+
+      const pmiMonthly = downPct < 20 ? (loan * 0.0055) / 12 : 0;
+      const pmiNote = document.getElementById('us-pmi-note');
+      if (downPct < 20) pmiNote.classList.remove('hidden');
+      else pmiNote.classList.add('hidden');
+
+      const monthlyTaxIns = includeTax ? ((price * 0.012) / 12) + 140 : 0;
+      const totalEscrow = monthlyTaxIns + pmiMonthly;
+      const monthlyTotal = pi + totalEscrow;
+      const totalInterest = Math.max(0, (pi * n) - loan);
+
+      document.getElementById('us-out-monthly').textContent = formatUSD(monthlyTotal);
+      document.getElementById('us-out-loan').textContent = formatUSD(loan);
+      document.getElementById('us-out-interest').textContent = formatUSD(totalInterest);
+      document.getElementById('us-pi-val').textContent = formatUSD(pi) + '/mo';
+      document.getElementById('us-escrow-val').textContent = formatUSD(totalEscrow) + '/mo';
+
+      usChart.data.datasets[0].data = [Math.round(pi), Math.round(totalEscrow)];
+      usChart.update('none');
+    }
+
+    bindPair('us-price', 'us-price-num', calcUSMortgage);
+    bindPair('us-down', 'us-down-num', calcUSMortgage);
+    document.getElementById('us-rate').addEventListener('input', calcUSMortgage);
+    document.getElementById('us-include-tax').addEventListener('change', calcUSMortgage);
+
+    // =========================================================
+    // TOOL 5: CLIENT-SIDE IMAGE COMPRESSOR
+    // =========================================================
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('img-file-input');
+    const qualitySlider = document.getElementById('img-quality');
+    const qualityLabel = document.getElementById('img-quality-label');
+    const formatSelect = document.getElementById('img-format');
+    const maxWidthSelect = document.getElementById('img-maxwidth');
+    const btnSample = document.getElementById('btn-load-sample');
+    const btnClearImg = document.getElementById('btn-clear-img');
+
+    let loadedImage = null;
+    let originalBytes = 0;
+    let originalFileName = 'sample-photo';
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-indigo-500', 'bg-indigo-50/40');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleImageFile(e.target.files[0]);
+      }
+    });
+
+    btnClearImg.addEventListener('click', () => {
+      loadedImage = null;
+      originalBytes = 0;
+      fileInput.value = '';
+      document.getElementById('img-result-area').classList.add('hidden');
+      btnClearImg.classList.add('hidden');
+      showToast('Image cleared from browser memory.');
+    });
+
+    function handleImageFile(file) {
+      const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowed.includes(file.type)) {
+        showToast('Only JPG, PNG, and WebP images are supported.');
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        showToast('File too large. Maximum supported size is 25 MB.');
+        return;
+      }
+      originalBytes = file.size;
+      originalFileName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          document.getElementById('img-orig-preview').src = ev.target.result;
+          document.getElementById('img-orig-size').textContent = (originalBytes / 1024).toFixed(1) + ' KB';
+          document.getElementById('img-result-area').classList.remove('hidden');
+          btnClearImg.classList.remove('hidden');
+          compressLoadedImage();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    btnSample.addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 1600;
+      c.height = 1000;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1600, 1000);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0.5, '#3730a3');
+      grad.addColorStop(1, '#0284c7');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1600, 1000);
+
+      for (let k = 0; k < 280; k++) {
+        ctx.fillStyle = `hsla(${(k * 19) % 360}, 78%, 62%, 0.16)`;
+        ctx.beginPath();
+        ctx.arc((k * 103) % 1600, (k * 67) % 1000, 24 + (k % 85), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 70px Inter, sans-serif';
+      ctx.fillText('QuickKit Sample Photo', 120, 470);
+      ctx.font = '500 34px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText('1600 × 1000 px · EXIF-Stripped Local Compression', 120, 535);
+
+      const pngDataUrl = c.toDataURL('image/png');
+      originalBytes = Math.round((pngDataUrl.length - 'data:image/png;base64,'.length) * 0.75);
+      originalFileName = 'quickkit-sample';
+
+      const img = new Image();
+      img.onload = () => {
+        loadedImage = img;
+        document.getElementById('img-orig-preview').src = pngDataUrl;
+        document.getElementById('img-orig-size').textContent = (originalBytes / 1024).toFixed(1) + ' KB';
+        document.getElementById('img-result-area').classList.remove('hidden');
+        btnClearImg.classList.remove('hidden');
+        compressLoadedImage();
+        showToast('Sample photo loaded! Adjust quality to compare.');
+      };
+      img.src = pngDataUrl;
+    });
+
+    function compressLoadedImage() {
+      if (!loadedImage) return;
+      const quality = parseInt(qualitySlider.value, 10) / 100;
+      qualityLabel.textContent = qualitySlider.value + '%';
+      const mime = formatSelect.value;
+      const maxW = parseInt(maxWidthSelect.value, 10);
+
+      let targetW = loadedImage.width;
+      let targetH = loadedImage.height;
+      if (maxW > 0 && targetW > maxW) {
+        targetH = Math.round(targetH * (maxW / targetW));
+        targetW = maxW;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(loadedImage, 0, 0, targetW, targetH);
+
+      const outDataUrl = canvas.toDataURL(mime, quality);
+      const base64Len = outDataUrl.split(',')[1].length;
+      const compBytes = Math.round(base64Len * 0.75);
+      const savedPct = originalBytes > 0 ? Math.round(((originalBytes - compBytes) / originalBytes) * 100) : 0;
+
+      document.getElementById('img-comp-preview').src = outDataUrl;
+      document.getElementById('img-comp-size').textContent = (compBytes / 1024).toFixed(1) + ' KB';
+      document.getElementById('img-saved-badge').textContent = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+      document.getElementById('img-dims-info').textContent =
+        `Original: ${loadedImage.width}×${loadedImage.height}px → Output: ${targetW}×${targetH}px`;
+
+      const ext = mime === 'image/webp' ? 'webp' : 'jpg';
+      const dlBtn = document.getElementById('btn-download-img');
+      dlBtn.href = outDataUrl;
+      dlBtn.download = `${originalFileName}-compressed.${ext}`;
+    }
+
+    qualitySlider.addEventListener('input', compressLoadedImage);
+    formatSelect.addEventListener('change', compressLoadedImage);
+    maxWidthSelect.addEventListener('change', compressLoadedImage);
+
+    // =========================================================
+    // TOOL 6: ZERO-API PROMPT BUILDER (100% Universal Presets)
+    // =========================================================
+    const pbRole = document.getElementById('pb-role');
+    const pbTask = document.getElementById('pb-task');
+    const pbTone = document.getElementById('pb-tone');
+    const pbFormat = document.getElementById('pb-format');
+    const pbConstraints = document.getElementById('pb-constraints');
+    const pbOutput = document.getElementById('pb-output');
+    const pbStats = document.getElementById('pb-stats');
+
+    const PRESETS = {
+      launch: {
+        role: 'SEO & Content Strategist',
+        task: 'Outline a 30-day organic SEO and content launch plan for a new B2C SaaS web product.',
+        tone: 'Clear, executive-ready English',
+        format: 'a numbered step-by-step action plan',
+        constraints: 'Focus on measurable KPIs, prioritize organic channels, and avoid generic advice.'
+      },
+      resume: {
+        role: 'Career & ATS Resume Coach',
+        task: 'Rewrite my work experience bullet points to highlight measurable business impact and improve ATS keyword match for my target role.',
+        tone: 'Clear, executive-ready English',
+        format: 'concise bullet points with concrete examples',
+        constraints: 'Start each bullet with a strong action verb, quantify results, and keep each bullet under 20 words.'
+      },
+      code: {
+        role: 'Senior Software Engineer',
+        task: 'Audit the provided frontend JavaScript code for edge-case bugs, input validation gaps, accessibility issues, and performance bottlenecks.',
+        tone: 'Concise and direct (no fluff)',
+        format: 'production-ready code with brief comments',
+        constraints: 'Maintain zero external dependencies and ensure strict client-side input sanitization.'
+      }
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        pbRole.value = p.role;
+        pbTask.value = p.task;
+        pbTone.value = p.tone;
+        pbFormat.value = p.format;
+        pbConstraints.value = p.constraints;
+        updatePrompt();
+        showToast('Template preset loaded!');
+      });
+    });
+
+    function updatePrompt() {
+      const role = pbRole.value;
+      const task = pbTask.value.trim() || '[Describe your goal here]';
+      const tone = pbTone.value;
+      const format = pbFormat.value;
+      const constraints = pbConstraints.value.trim();
+
+      let prompt = `Act as an expert ${role}.\n\nObjective:\n${task}\n\nRequirements:\n- Tone & Style: ${tone}\n- Format: Present the answer as ${format}.`;
+      if (constraints) {
+        prompt += `\n- Constraints: ${constraints}`;
+      }
+      prompt += `\n\nDeliver an accurate, directly usable response without unnecessary filler.`;
+      pbOutput.textContent = prompt;
+
+      const chars = prompt.length;
+      const estTokens = Math.ceil(chars / 4);
+      pbStats.textContent = `${chars} chars · ~${estTokens} tokens`;
+    }
+
+    [pbRole, pbTask, pbTone, pbFormat, pbConstraints].forEach((el) => {
+      el.addEventListener('input', updatePrompt);
+      el.addEventListener('change', updatePrompt);
+    });
+
+    document.getElementById('btn-reset-prompt').addEventListener('click', () => {
+      pbRole.selectedIndex = 0;
+      pbTask.value = '';
+      pbTone.selectedIndex = 0;
+      pbFormat.selectedIndex = 0;
+      pbConstraints.value = '';
+      updatePrompt();
+      showToast('Prompt fields cleared.');
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+      const text = pbOutput.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Prompt copied to clipboard!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Prompt copied to clipboard!');
+      } catch (e) {
+        showToast('Copy failed — please select and copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Quick Try Presets (SIP & India Tax)
+    document.querySelectorAll('.sip-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const parts = btn.dataset.sipPreset.split(',');
+        document.getElementById('sip-amount').value = parts[0];
+        document.getElementById('sip-amount-num').value = parts[0];
+        document.getElementById('sip-rate').value = parts[1];
+        document.getElementById('sip-rate-num').value = parts[1];
+        document.getElementById('sip-years').value = parts[2];
+        document.getElementById('sip-years-num').value = parts[2];
+        document.getElementById('sip-stepup').value = parts[3];
+        document.getElementById('sip-stepup-num').value = parts[3];
+        calcSIP();
+        showToast('SIP preset applied!');
+      });
+    });
+
+    document.querySelectorAll('.tax-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const inc = btn.dataset.taxPreset;
+        document.getElementById('tax-income').value = inc;
+        document.getElementById('tax-income-num').value = inc;
+        document.getElementById('tax-emp-type').value = 'salaried';
+        calcIndiaTax();
+        showToast('Income preset applied!');
+      });
+    });
+
+    // Initial render
+    activateTab(resolveInitialTab(), false);
+    calcSIP();
+    calcEMI();
+    calcIndiaTax();
+    analyzeATS();
+    calcUSMortgage();
+    updatePrompt();
+  </script>
+</body>
+</html>

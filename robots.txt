@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://satyam91-42.github.io/quickkit/sitemap.xml
